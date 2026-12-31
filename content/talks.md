@@ -16,4 +16,4 @@ home: true
 - **Google's Quantum Software**
     *MIT Beaver Works Summer Institute*, 2024.
 - **Quantum Resource Estimation Workshop**
-    *[A workshop at google](https://rsvp.withgoogle.com/events/quantum-summer-symposium-2024/resource-estimation)* 2024.
+    *A workshop at google*, 2024.

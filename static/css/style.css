@@ -252,6 +252,20 @@ blockquote:not(.twitter-tweet) {
     margin-bottom: 1.25rem;
 }
 
+blockquote.twitter-tweet {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem auto;
+    max-width: 520px;
+}
+blockquote.twitter-tweet p { margin-bottom: 0.5rem; }
+blockquote.twitter-tweet footer {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
 
 figure {

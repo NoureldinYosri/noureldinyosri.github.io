@@ -4,13 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Site.Params.author }} — {{ .Site.Params.role }}{{ end }}">
+    {{- $desc := .Site.Params.description -}}
+    {{- with .Params.summary }}{{ $desc = . }}{{ end -}}
+    {{- $pageTitle := printf "%s | %s" .Title .Site.Params.author -}}
+    {{- if .IsHome }}{{ $pageTitle = .Site.Title }}{{ end -}}
+    <meta name="description" content="{{ $desc }}">
     <link rel="canonical" href="{{ .Permalink }}">
-    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Params.author }}{{ end }}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2327272a'/><text x='50%25' y='66%25' text-anchor='middle' font-family='system-ui,sans-serif' font-size='52' font-weight='600' fill='%23fafafa'>NY</text></svg>">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $desc }}">
+    <meta property="og:type" content="{{ if eq .Section "blog" }}{{ if .IsPage }}article{{ else }}website{{ end }}{{ else }}website{{ end }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta name="twitter:card" content="summary">
+    <title>{{ $pageTitle }}</title>
     <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}">
     {{ with .Site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}
     <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Params.author }} — Blog">
     {{ end }}{{ end }}
+    {{ if .IsHome }}
+    {{- $sameAs := slice -}}
+    {{- with .Site.Params.scholar }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+    {{- with .Site.Params.github }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+    {{- with .Site.Params.orcid }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+    {{- with .Site.Params.linkedin }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ .Site.Params.author | jsonify }},
+      "jobTitle": {{ .Site.Params.role | jsonify }},
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Google Quantum AI"
+      },
+      "url": {{ .Site.BaseURL | jsonify }},
+      "sameAs": {{ $sameAs | jsonify }}
+    }
+    </script>
+    {{ end }}
     {{ $mathRe := `(\$\$|\\\[|\\\(|\$[^$\s][^$\n]*\$)` }}
     {{ $hasMath := or .Params.math (gt (len (findRE $mathRe .RawContent 1)) 0) }}
     {{ if and (not $hasMath) .IsHome }}
@@ -29,16 +60,8 @@
         crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
         integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk"
-        crossorigin="anonymous"
-        onload="renderMathInElement(document.body, {
-            delimiters: [
-                {left: '$$', right: '$$', display: true},
-                {left: '\\[', right: '\\]', display: true},
-                {left: '$', right: '$', display: false},
-                {left: '\\(', right: '\\)', display: false}
-            ],
-            throwOnError: false
-        });"></script>
+        crossorigin="anonymous"></script>
+    <script defer src="{{ "/js/katex-init.js" | relURL }}"></script>
     {{ end }}
 </head>
 <body>
