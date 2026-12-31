@@ -1,0 +1,7 @@
+{{- $url := replace (.Get "url") "https://x.com/" "https://twitter.com/" -}}
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true">
+  <p lang="en" dir="ltr">{{ .Inner | strings.TrimSpace }}</p>
+  &mdash; {{ .Get "name" }} (@{{ .Get "handle" }})
+  <a href="{{ $url }}">{{ .Get "date" }}</a>
+</blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>

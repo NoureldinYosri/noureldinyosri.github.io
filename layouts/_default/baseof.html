@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Params.author }}{{ end }}</title>
+    <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}">
+    {{ with .Site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Params.author }} — Blog">
+    {{ end }}{{ end }}
+
+    <!-- Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '\\[', right: '\\]', display: true},
+                {left: '$', right: '$', display: false},
+                {left: '\\(', right: '\\)', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+</head>
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="profile">
+                <h1><a href="{{ "/" | relURL }}">{{ .Site.Params.author }}</a></h1>
+                <p>{{ .Site.Params.role }}</p>
+                <div class="links">
+                    {{ with .Site.Params.scholar }}<a href="{{ . }}" target="_blank" rel="noopener">Google Scholar</a>{{ end }}
+                    {{ with .Site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
+                    {{ with .Site.Params.orcid }}<a href="{{ . }}" target="_blank" rel="noopener">ORCID</a>{{ end }}
+                    {{ with .Site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="noopener">LinkedIn</a>{{ end }}
+                    {{ with .Site.Params.cv }}<a href="{{ . | relURL }}" target="_blank" rel="noopener">CV (PDF)</a>{{ end }}
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ "/#about" | relURL }}">About</a></li>
+                {{ range sort (where .Site.RegularPages "Params.home" true) "Weight" }}
+                <li><a href="{{ printf "/#%s" .File.TranslationBaseName | relURL }}">{{ .Title }}</a></li>
+                {{ end }}
+                <li><a href="{{ "/blog/" | relURL }}"{{ if eq .Section "blog" }} class="active"{{ end }}>Blog</a></li>
+            </ul>
+            {{ with .Site.Params.note }}<p class="disclaimer">{{ . }}</p>{{ end }}
+        </nav>
+
+        <main class="content">
+            {{ block "main" . }}{{ end }}
+        </main>
+    </div>
+</body>
+</html>

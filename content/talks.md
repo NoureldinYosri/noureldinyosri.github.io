@@ -1,6 +1,7 @@
 ---
 title: "Public Talks"
 weight: 2
+home: true
 ---
 - **Quantum Circuit Compilation And Optimisation**
     *[Design, Automation and Test in Europe Conference](https://www.date-conference.com/embedded-tutorial/et02)*, 2026.

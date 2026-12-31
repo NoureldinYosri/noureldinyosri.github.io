@@ -1,0 +1,9 @@
+<figure class="figure-grid">
+  <div class="figure-grid-row">
+    {{ .Inner }}
+  </div>
+  {{- with .Get "caption" }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>
+

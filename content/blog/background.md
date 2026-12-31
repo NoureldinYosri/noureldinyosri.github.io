@@ -1,6 +1,6 @@
 ---
 title: "My Journey to Quantum Computing"
-weight: 4
+date: 2026-05-02
 ---
 I studied computer engineering in Egypt, because of my performance in [Google Code Jam](https://en.wikipedia.org/wiki/Google_Code_Jam) I was invited to interview for a software engineering role which led me to join google as a SWE in 2020 in an infrastructure team.
 

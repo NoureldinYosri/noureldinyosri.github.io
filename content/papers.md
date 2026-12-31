@@ -1,6 +1,7 @@
 ---
 title: "Selected Papers"
 weight: 1
+home: true
 ---
 - **Cycle Codes and Decoded Quantum Interferometry**
   *[arXiv:2609.40036](https://arxiv.org/abs/2609.40036)*, 2026. 
@@ -9,7 +10,7 @@ weight: 1
 - **Verifiable Quantum Advantage via Optimized DQI Circuits**  
   *[The Theory of Quantum Computation, Communication and Cryptography (TQC)](https://tqc-conference.org/2026/accepted-papers/) 2026, [arXiv:2510.10967](https://arxiv.org/abs/2510.10967)* 2025. 
 - **Quantum-Classical Separation in Bounded-Resource Tasks Arising from Measurement Contextuality**
-  *[arXiv:2512.02284](https://arxiv.org/abs/2512.02284)*, 2025.
+  *[Science](https://www.science.org/doi/10.1126/science.aec3042)*, 2026, *[arXiv:2512.02284](https://arxiv.org/abs/2512.02284)*, 2025.
 - **Expressing and analyzing quantum algorithms with qualtran**  
   *[arXiv:2409.04643](https://arxiv.org/abs/2409.04643)*, 2024.
 - **A comment on "Factoring integers with sublinear resources on a superconducting quantum processor"**
