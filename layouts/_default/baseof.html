@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Site.Params.author }} — {{ .Site.Params.role }}{{ end }}">
     <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Params.author }}{{ end }}</title>
     <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}">
     {{ with .Site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}
@@ -10,7 +11,9 @@
     {{ end }}{{ end }}
 
     <!-- Typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <!-- KaTeX for LaTeX rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -28,9 +31,13 @@
 </head>
 <body>
     <div class="layout">
-        <nav class="sidebar">
+        <nav class="sidebar" aria-label="Site navigation">
             <div class="profile">
-                <h1><a href="{{ "/" | relURL }}">{{ .Site.Params.author }}</a></h1>
+                {{ if .IsHome }}
+                <h1 class="site-title"><a href="{{ "/" | relURL }}">{{ .Site.Params.author }}</a></h1>
+                {{ else }}
+                <div class="site-title"><a href="{{ "/" | relURL }}">{{ .Site.Params.author }}</a></div>
+                {{ end }}
                 <p>{{ .Site.Params.role }}</p>
                 <div class="links">
                     {{ with .Site.Params.scholar }}<a href="{{ . }}" target="_blank" rel="noopener">Google Scholar</a>{{ end }}
@@ -45,7 +52,7 @@
                 {{ range sort (where .Site.RegularPages "Params.home" true) "Weight" }}
                 <li><a href="{{ printf "/#%s" .File.TranslationBaseName | relURL }}">{{ .Title }}</a></li>
                 {{ end }}
-                <li><a href="{{ "/blog/" | relURL }}"{{ if eq .Section "blog" }} class="active"{{ end }}>Blog</a></li>
+                <li><a href="{{ "/blog/" | relURL }}"{{ if eq .Section "blog" }} class="active" aria-current="page"{{ end }}>Blog</a></li>
             </ul>
             {{ with .Site.Params.note }}<p class="disclaimer">{{ . }}</p>{{ end }}
         </nav>

@@ -2,6 +2,11 @@ baseURL = "https://noureldinyosri.github.io/"
 languageCode = "en-us"
 title = "Noureldin Yosri | Quantum Computing Researcher"
 disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[outputs]
+  home = ["html"]
+  section = ["html", "rss"]
 
 [params]
   author = "Noureldin Yosri"
