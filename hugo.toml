@@ -1,12 +1,12 @@
 baseURL = "https://noureldinyosri.github.io/"
 languageCode = "en-us"
-title = "Noureldin Yosri | Senior Quantum Computing Engineer"
+title = "Noureldin Yosri | Senior Quantum Software Engineer"
 disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
 [outputs]
   home = ["html"]
-  section = ["html", "rss"]
+  section = ["html"]
 
 [params]
   author = "Noureldin Yosri"
@@ -27,3 +27,4 @@ enableRobotsTXT = true
         [markup.goldmark.extensions.passthrough.delimiters]
           block = [['\[', '\]'], ['$$', '$$']]
           inline = [['\(', '\)'], ['$', '$']]
+  

@@ -127,6 +127,20 @@ a:hover { text-decoration: underline; }
 #papers li { margin-bottom: 1.25rem; }
 
 /* Blog & Standalone Pages */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+}
+.section-header h1 { margin-bottom: 0; }
+.rss-link {
+    display: inline-flex;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+.rss-link:hover { color: var(--accent); text-decoration: none; }
+
 .post,
 .blog-index,
 .standalone-page { max-width: 720px; }
