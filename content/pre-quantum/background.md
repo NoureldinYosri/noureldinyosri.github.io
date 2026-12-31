@@ -1,6 +1,8 @@
 ---
 title: "My Journey to Quantum Computing"
 date: 2026-05-02
+weight: 1
+summary: "How I transitioned from infrastructure SWE into Google Quantum AI via self-study and a 20% project."
 ---
 I studied computer engineering in Egypt, because of my performance in [Google Code Jam](https://en.wikipedia.org/wiki/Google_Code_Jam) I was invited to interview for a software engineering role which led me to join Google as a SWE in 2020 in an infrastructure team.
 

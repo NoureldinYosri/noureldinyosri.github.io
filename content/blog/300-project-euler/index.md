@@ -6,8 +6,6 @@ summary: "Reflections on solving 300 Project Euler problems, what it took, and h
 
 Woohoo, I've finally done it and solved my 300th Project Euler problem.
 
-![300th Project Euler problem milestone](milestone.jpg)
-
 In case you don't know what [projecteuler.net](https://projecteuler.net) is, it's a website that provides problems that require mathematics as well as programming skills to be solved.
 
 The first time I was on the site — and I have no idea how I found it — was seven years ago. At that time I was a senior high school student with some programming experience from working on robotics projects, plus I was the best in my school in math since 7th grade. The site had ~300 problems and I was so stupid/naive to think that I could solve all of them within a year. Fast forward seven years later, today I just managed to solve my 300th problem while the number of problems has more than doubled to 689.

@@ -1,6 +1,8 @@
 ---
 title: "Competitive Programming"
 date: 2026-05-02
+weight: 2
+summary: "Summary of my time as a competitive programmer."
 ---
 I was an active competitive programmer from 2013 to 2020 (see [ICPCID](https://icpc.global/ICPCID/LT8YMZ4O6VLU)). During that time, I competed in various regional and international contests, focusing mainly on Google Code Jam (GCJ) and ICPC. Later in my career I moved to creating problems and judging. 
 
