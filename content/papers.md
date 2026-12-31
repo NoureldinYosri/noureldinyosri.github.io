@@ -8,7 +8,7 @@ home: true
 - **Asymptotic yet practical optimization of quantum circuits implementing GF($2^m$) multiplication and division operations**  
   *[arXiv:2511.20618](https://arxiv.org/abs/2511.20618)*, 2025.
 - **Verifiable Quantum Advantage via Optimized DQI Circuits**
-  *[PRX](https://doi.org/10.1103/2cxf-9srg), 2026, *[The Theory of Quantum Computation, Communication and Cryptography (TQC)](https://tqc-conference.org/2026/accepted-papers/) 2026, [arXiv:2510.10967](https://arxiv.org/abs/2510.10967)* 2025. 
+  *[PRX](https://doi.org/10.1103/2cxf-9srg)*, 2026, *[The Theory of Quantum Computation, Communication and Cryptography (TQC)](https://tqc-conference.org/2026/accepted-papers/) 2026, [arXiv:2510.10967](https://arxiv.org/abs/2510.10967)* 2025. 
 - **Quantum-Classical Separation in Bounded-Resource Tasks Arising from Measurement Contextuality**
   *[Science](https://www.science.org/doi/10.1126/science.aec3042)*, 2026, *[arXiv:2512.02284](https://arxiv.org/abs/2512.02284)*, 2025.
 - **Expressing and analyzing quantum algorithms with Qualtran**  
