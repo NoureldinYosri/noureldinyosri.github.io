@@ -168,6 +168,23 @@ a:hover { text-decoration: underline; }
     padding-bottom: 0.4rem;
 }
 
+.post-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+.post-nav-next { text-align: right; }
+.post-nav-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+.post-nav a { font-size: 0.95rem; font-weight: 500; }
+
 /* Code, quotes, and display math */
 code {
     font-family: 'JetBrains Mono', monospace;
@@ -266,23 +283,6 @@ figcaption a { color: inherit; text-decoration: underline; }
         padding: 2rem 1.5rem;
     }
 }
-
-.post-nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-top: 3.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-}
-.post-nav-next { text-align: right; }
-.post-nav-label {
-    display: block;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    margin-bottom: 0.25rem;
-}
-.post-nav a { font-size: 0.95rem; font-weight: 500; }
 
 @media (max-width: 520px) {
     .post-list li {

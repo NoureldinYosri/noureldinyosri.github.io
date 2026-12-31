@@ -1,6 +1,6 @@
 baseURL = "https://noureldinyosri.github.io/"
 languageCode = "en-us"
-title = "Noureldin Yosri | Quantum Computing Researcher"
+title = "Noureldin Yosri | Senior Quantum Computing Engineer"
 disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
