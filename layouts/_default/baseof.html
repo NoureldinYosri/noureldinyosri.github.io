@@ -11,13 +11,16 @@
     {{ with .Site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}
     <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Params.author }} — Blog">
     {{ end }}{{ end }}
-
-    <!-- Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-    <!-- KaTeX for LaTeX rendering -->
+    {{ $mathRe := `(\$\$|\\\[|\\\(|\$[^$\s][^$\n]*\$)` }}
+    {{ $hasMath := or .Params.math (gt (len (findRE $mathRe .RawContent 1)) 0) }}
+    {{ if and (not $hasMath) .IsHome }}
+        {{ range where .Site.RegularPages "Params.home" true }}
+            {{ if or .Params.math (gt (len (findRE $mathRe .RawContent 1)) 0) }}
+                {{ $hasMath = true }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+    {{ if $hasMath }}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
         integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
         crossorigin="anonymous">
@@ -36,8 +39,10 @@
             ],
             throwOnError: false
         });"></script>
+    {{ end }}
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="layout">
         <nav class="sidebar" aria-label="Site navigation">
             <div class="profile">
@@ -52,7 +57,6 @@
                     {{ with .Site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>{{ end }}
                     {{ with .Site.Params.orcid }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">ORCID</a>{{ end }}
                     {{ with .Site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{{ end }}
-                    {{ with .Site.Params.cv }}<a href="{{ . | relURL }}" target="_blank" rel="noopener noreferrer">CV (PDF)</a>{{ end }}
                 </div>
             </div>
             <ul class="nav-links">
@@ -66,7 +70,7 @@
             {{ with .Site.Params.note }}<p class="disclaimer">{{ . }}</p>{{ end }}
         </nav>
 
-        <main class="content">
+        <main id="main-content" class="content" tabindex="-1">
             {{ block "main" . }}{{ end }}
         </main>
     </div>
