@@ -2,6 +2,8 @@
 title: "Selected Papers"
 weight: 1
 home: true
+sitemap:
+  disable: true
 ---
 - **Cycle Codes and Decoded Quantum Interferometry**
   *[arXiv:2609.40036](https://arxiv.org/abs/2609.40036)*, 2026. 
