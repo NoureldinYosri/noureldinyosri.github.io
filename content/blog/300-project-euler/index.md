@@ -42,4 +42,4 @@ There is a certain beauty in being one of the first solvers of a problem ❤ :D
 
 On a side note, for over 2 years now I've been the top ranked in my country.
 
-![rank](rank.png)
+![Project Euler Egypt country ranking showing 1st place](rank.png)

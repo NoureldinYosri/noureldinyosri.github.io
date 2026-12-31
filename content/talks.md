@@ -2,6 +2,8 @@
 title: "Public Talks"
 weight: 2
 home: true
+sitemap:
+  disable: true
 ---
 - **Quantum Circuit Compilation And Optimisation**
     *[Design, Automation and Test in Europe Conference](https://www.date-conference.com/embedded-tutorial/et02)*, 2026.
@@ -16,4 +18,4 @@ home: true
 - **Google's Quantum Software**
     *MIT Beaver Works Summer Institute*, 2024.
 - **Quantum Resource Estimation Workshop**
-    *[A workshop at google](https://rsvp.withgoogle.com/events/quantum-summer-symposium-2024/resource-estimation)* 2024.
+    *A workshop at Google*, 2024.

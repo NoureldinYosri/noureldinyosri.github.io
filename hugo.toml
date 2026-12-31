@@ -11,6 +11,7 @@ enableRobotsTXT = true
 [params]
   author = "Noureldin Yosri"
   role = "Senior Quantum Software Engineer"
+  description = "Senior Quantum Software Engineer at Google Quantum AI."
   note = "Opinions are my own."
   scholar = "https://scholar.google.com/citations?user=QGklhZgAAAAJ&hl=en"
   github = "https://github.com/NoureldinYosri"
