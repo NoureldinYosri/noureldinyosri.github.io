@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Site.Params.author }} — {{ .Site.Params.role }}{{ end }}">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Params.author }}{{ end }}</title>
+    <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}">
+    {{ with .Site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Params.author }} — Blog">
+    {{ end }}{{ end }}
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+        integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
+        crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+        integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg"
+        crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk"
+        crossorigin="anonymous"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '\\[', right: '\\]', display: true},
+                {left: '$', right: '$', display: false},
+                {left: '\\(', right: '\\)', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+</head>
+<body>
+    <div class="layout">
+        <nav class="sidebar" aria-label="Site navigation">
+            <div class="profile">
+                {{ if .IsHome }}
+                <h1 class="site-title"><a href="{{ "/" | relURL }}">{{ .Site.Params.author }}</a></h1>
+                {{ else }}
+                <div class="site-title"><a href="{{ "/" | relURL }}">{{ .Site.Params.author }}</a></div>
+                {{ end }}
+                <p>{{ .Site.Params.role }}</p>
+                <div class="links">
+                    {{ with .Site.Params.scholar }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>{{ end }}
+                    {{ with .Site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>{{ end }}
+                    {{ with .Site.Params.orcid }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">ORCID</a>{{ end }}
+                    {{ with .Site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{{ end }}
+                    {{ with .Site.Params.cv }}<a href="{{ . | relURL }}" target="_blank" rel="noopener noreferrer">CV (PDF)</a>{{ end }}
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ "/#about" | relURL }}">About</a></li>
+                {{ range sort (where .Site.RegularPages "Params.home" true) "Weight" }}
+                <li><a href="{{ printf "/#%s" .File.TranslationBaseName | relURL }}">{{ .Title }}</a></li>
+                {{ end }}
+                <li><a href="{{ "/blog/" | relURL }}"{{ if eq .Section "blog" }} class="active" aria-current="page"{{ end }}>Blog</a></li>
+                <li><a href="{{ "/pre-quantum/" | relURL }}"{{ if eq .Section "pre-quantum" }} class="active" aria-current="page"{{ end }}>Pre-Quantum</a></li>
+            </ul>
+            {{ with .Site.Params.note }}<p class="disclaimer">{{ . }}</p>{{ end }}
+        </nav>
+
+        <main class="content">
+            {{ block "main" . }}{{ end }}
+        </main>
+    </div>
+</body>
+</html>

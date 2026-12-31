@@ -1,0 +1,10 @@
+{{- $url := replace (.Get "url") "https://x.com/" "https://twitter.com/" -}}
+<blockquote class="twitter-tweet" data-align="center" data-dnt="true">
+  <p lang="en" dir="ltr">{{ trim .Inner " \n\r\t" }}</p>
+  &mdash; {{ .Get "name" }} (@{{ .Get "handle" }})
+  <a href="{{ $url }}">{{ .Get "date" }}</a>
+</blockquote>
+{{- if not (.Page.Scratch.Get "hasTweetWidget") -}}
+  {{- .Page.Scratch.Set "hasTweetWidget" true -}}
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+{{- end -}}

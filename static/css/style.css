@@ -29,15 +29,21 @@ body {
     padding: 3rem 2rem;
     position: fixed;
     height: 100vh;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
 }
 
-.profile h1 {
+.profile .site-title {
     font-size: 1.25rem;
     font-weight: 600;
     margin-bottom: 0.25rem;
     letter-spacing: -0.02em;
+}
+
+.profile .site-title a {
+    color: var(--text-main);
+    text-decoration: none;
 }
 
 .profile p {
@@ -54,8 +60,8 @@ body {
     margin-bottom: 0.5rem;
 }
 
-.nav-links { list-style: none; margin-top: 3rem; }
-.nav-links li { margin-bottom: 1rem; }
+.nav-links { list-style: none; padding-left: 0; margin-top: 2.25rem; }
+.nav-links li { margin-bottom: 0.85rem; }
 
 .nav-links a {
     text-decoration: none;
@@ -65,7 +71,17 @@ body {
     transition: color 0.2s ease;
 }
 
-.nav-links a:hover { color: var(--text-main); }
+.nav-links a:hover,
+.nav-links a.active { color: var(--text-main); }
+.nav-links a.active { font-weight: 600; }
+
+.disclaimer {
+    margin-top: auto;
+    padding-top: 2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #dc2626;
+}
 
 /* Main Content */
 .content {
@@ -76,10 +92,8 @@ body {
     padding: 4rem clamp(2rem, 5vw, 6rem);
 }
 
-section {
-    margin-bottom: 4rem;
-    padding-top: 2rem;
-}
+section { margin-bottom: 4rem; }
+section[id] { scroll-margin-top: 2rem; }
 
 section h2 {
     font-size: 1.5rem;
@@ -97,12 +111,162 @@ h3 {
     margin-bottom: 0.5rem;
 }
 
-p, ul { margin-bottom: 1.25rem; }
-ul { padding-left: 1.5rem; }
+p, ul, ol { margin-bottom: 1.25rem; }
+ul, ol { padding-left: 1.5rem; }
 li { margin-bottom: 0.75rem; }
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+}
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+
+#papers li { margin-bottom: 1.25rem; }
+
+/* Blog & Standalone Pages */
+.post,
+.blog-index,
+.standalone-page { max-width: 720px; }
+
+.blog-index h1,
+.standalone-page h1,
+.post-header h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+}
+.section-header h1 { margin-bottom: 0; }
+.rss-link {
+    display: inline-flex;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+.rss-link:hover { color: var(--accent); text-decoration: none; }
+
+.post-list { list-style: none; padding-left: 0; }
+.post-list li {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    margin-bottom: 1rem;
+}
+.post-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+.post-summary {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin: 0.25rem 0 0;
+}
+
+.back-link { display: inline-block; font-size: 0.9rem; margin-bottom: 1.5rem; }
+.post-meta { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem; }
+.post-body h2 {
+    font-size: 1.35rem;
+    margin: 2.25rem 0 0.75rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.4rem;
+}
+
+.post-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+.post-nav-next { text-align: right; }
+.post-nav-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+.post-nav a { font-size: 0.95rem; font-weight: 500; }
+
+/* Code, quotes, and display math */
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88em;
+    background: #f4f4f5;
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+}
+pre {
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+    background: #ffffff;
+}
+pre code { background: none; padding: 0; font-size: 0.85rem; }
+
+blockquote:not(.twitter-tweet) {
+    border-left: 3px solid var(--border);
+    padding-left: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+}
+
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+
+/* Figures & Grids */
+figure {
+    margin: 1.75rem 0;
+    text-align: center;
+}
+
+.post-body img,
+figure img {
+    max-width: min(100%, 640px);
+    max-height: 500px;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 1.5rem auto;
+}
+
+figure img { margin: 0 auto; }
+
+figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+figcaption p { margin: 0; }
+figcaption a { color: inherit; text-decoration: underline; }
+
+.figure-grid-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+    align-items: center;
+}
+.figure-grid-row figure { margin: 0; }
+.figure-grid-row img {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    height: auto;
+    margin: 0;
+}
 
 /* Responsive */
 @media (max-width: 768px) {
@@ -111,14 +275,37 @@ a:hover { text-decoration: underline; }
         width: 100%;
         height: auto;
         position: relative;
+        overflow-y: visible;
         border-right: none;
         border-bottom: 1px solid var(--border);
-        padding: 2rem;
+        padding: 1.5rem;
     }
+    .profile .links,
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.25rem;
+    }
+    .profile .links a { display: inline; margin-bottom: 0; }
+    .nav-links { margin-top: 1.25rem; margin-bottom: 0; }
+    .nav-links li { margin-bottom: 0; }
+    .disclaimer { padding-top: 1rem; margin-bottom: 0; }
     .content {
         width: 100%;
         max-width: 100%;
         margin-left: 0;
         padding: 2rem 1.5rem;
     }
+}
+
+@media (max-width: 520px) {
+    .post-list li {
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+    .post-nav {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .post-nav-next { text-align: left; }
 }
